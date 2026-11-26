@@ -1,0 +1,52 @@
+/* === ЛАБОРАТОРНАЯ 10: КАСТОМНЫЕ СТИЛИ ЛЕНДИНГА === */
+
+body {
+    font-family: 'Jost', sans-serif;
+}
+
+/* Hero */
+.hero-section {
+    background: linear-gradient(135deg, #2d7a4b 0%, #1f5635 100%);
+    padding-bottom: 40px;
+}
+
+.hero-img {
+    max-height: 380px;
+    object-fit: cover;
+}
+
+/* Карточки преимуществ */
+.feature-card {
+    background: #f8f9fa;
+    border: 2px solid transparent;
+    transition: 0.25s;
+}
+
+.feature-card:hover {
+    border-color: #2d7a4b;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.feature-icon {
+    font-size: 64px;
+    line-height: 1;
+    color: #2d7a4b; /* зелёный цвет FreshLunch */
+}
+
+/* CTA */
+.cta-section {
+    background: linear-gradient(135deg, #d9534f 0%, #b8423e 100%);
+}
+
+/* Адаптив: на мобильных hero-картинка не прилипает */
+@media (max-width: 991.98px) {
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+    .hero-img {
+        max-height: 300px;
+    }
+}
+
+/* === КОНЕЦ ЛАБОРАТОРНОЙ 10 === */

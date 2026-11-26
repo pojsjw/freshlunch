@@ -212,3 +212,179 @@ nav {
         font-size: 14px;                 /* ещё -2px */
     }
 }
+
+/* === ЛАБОРАТОРНАЯ 9: СТРАНИЦА ЗАКАЗОВ === */
+/* Список заказов */
+.order-row {
+    background: #fafafa;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.order-row-main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    flex: 1 1 500px;
+}
+
+.order-num {
+    font-weight: 600;
+    color: #2d7a4b;
+    min-width: 24px;
+}
+
+.order-date { color: #555; white-space: nowrap; }
+.order-composition { flex: 1 1 200px; color: #333; }
+.order-total { font-weight: 600; white-space: nowrap; }
+.order-delivery { color: #777; font-size: 15px; white-space: nowrap; }
+
+.order-row-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.order-btn {
+    padding: 7px 14px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #f1eee9;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+.order-btn:hover { background: #e0dcd5; }
+.btn-edit { background: #e3f0e8; }
+.btn-edit:hover { background: #cfe6d8; }
+.btn-delete { background: #fbe4e1; }
+.btn-delete:hover { background: #f5cdc7; }
+
+/* Модальное окно */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-box {
+    background: white;
+    border-radius: 18px;
+    padding: 30px 35px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    line-height: 1;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #888;
+}
+.modal-close:hover { color: #222; }
+
+.modal-box h3 { color: #2d7a4b; margin-top: 0; margin-bottom: 18px; }
+.modal-box p { margin: 8px 0; font-size: 16px; }
+.modal-box hr { border: none; border-top: 1px solid #e0e0e0; margin: 15px 0; }
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.modal-form label {
+    display: flex;
+    flex-direction: column;
+    font-size: 15px;
+    color: #333;
+    gap: 4px;
+}
+.modal-form input,
+.modal-form select,
+.modal-form textarea {
+    padding: 9px 12px;
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fafafa;
+}
+.modal-form textarea { resize: vertical; }
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.modal-btn {
+    padding: 10px 26px;
+    font-family: 'Jost', sans-serif;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #f1eee9;
+    transition: 0.2s;
+}
+.modal-btn:hover { background: #e0dcd5; }
+.modal-btn-primary { background: #2d7a4b; color: white; }
+.modal-btn-primary:hover { background: #245f3b; }
+.modal-btn-danger { background: #d9534f; color: white; }
+.modal-btn-danger:hover { background: #b8423e; }
+
+/* Уведомления (toast) */
+#notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.toast {
+    background: #2d7a4b;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-size: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    opacity: 1;
+    transition: opacity 0.3s, transform 0.3s;
+}
+.toast-error { background: #d9534f; }
+.toast-hide { opacity: 0; transform: translateX(30px); }
+
+/* Адаптив */
+@media (max-width: 700px) {
+    .order-row-main { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .order-row-actions { width: 100%; }
+}
+/* === КОНЕЦ ЛАБОРАТОРНОЙ 9 === */

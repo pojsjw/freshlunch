@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshLunch - Заказы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lunch.css">
+
+    <!-- ЛАБА 7 -->
+    <script src="dishes.js" defer></script>
+    <!-- ЛАБА 9 -->
+    <script src="orders.js" defer></script>
+</head>
+<body>
+<header>
+    <h1>FreshLunch</h1>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="lunch.html">Собрать ланч</a>
+        <a href="checkout.html">Оформление</a>
+        <!-- ЛАБА 9: ссылка на страницу заказов -->
+        <a href="orders.html" id="active">Заказы</a>
+        <a href="landing.html">Лендинг</a>   <!-- ЛАБА 10 -->
+    </nav>
+</header>
+
+<main>
+    <!-- ЛАБА 9: список заказов -->
+    <section class="menu-section">
+        <h2>Мои заказы</h2>
+        <div id="orders-empty" style="display:none; font-size: 20px; margin-bottom: 20px;">
+            У вас пока нет заказов. Перейдите на страницу <a href="lunch.html">Собрать ланч</a>, чтобы оформить первый.
+        </div>
+        <div id="orders-list"></div>
+    </section>
+</main>
+
+<!-- ЛАБА 9: модальное окно (универсальное) -->
+<div class="modal-overlay" id="modal-overlay" style="display:none;">
+    <div class="modal-box">
+        <button class="modal-close" id="modal-close" aria-label="Закрыть">&times;</button>
+        <div id="modal-content"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+    </div>
+</div>
+
+<!-- ЛАБА 9: контейнер для уведомлений -->
+<div id="notification-container"></div>
+</body>
+</html>
