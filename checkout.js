@@ -1,7 +1,12 @@
 // ================= ЛАБОРАТОРНАЯ 8: ОФОРМЛЕНИЕ ЗАКАЗА =================
-
-// API_KEY мы берем из dishes.js, поэтому здесь его не объявляем
 const API_ORDERS = "https://web-basics-api-gagashaggy.msk1.amvera.tech/labs/api/orders";
+
+// Запускаем отрисовку страницы при загрузке
+document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+        initCheckout();
+    }, 500);
+});
 
 function initCheckout() {
     const saved = JSON.parse(localStorage.getItem("myOrder") || "{}");
@@ -16,17 +21,13 @@ function initCheckout() {
 
     grid.innerHTML = "";
 
+    // ВАЖНО: Ищем блюда либо в dishes (с сервера), либо в myDishes (локально)
+    const currentDishes = (typeof dishes !== "undefined" && dishes.length > 0) ? dishes : (typeof myDishes !== "undefined" ? myDishes : []);
+
     for (let key in saved) {
         const kw = saved[key];
         if (kw) {
-            // Ищем в блюдах с сервера (dishes) или в локальных (myDishes)
-            let dish = null;
-            if (typeof dishes !== "undefined" && dishes.length > 0) {
-                dish = dishes.find(d => d.keyword === kw);
-            }
-            if (!dish && typeof myDishes !== "undefined") {
-                dish = myDishes.find(d => d.keyword === kw);
-            }
+            let dish = currentDishes.find(d => d.keyword === kw);
 
             if (dish) {
                 hasAny = true;
@@ -62,9 +63,7 @@ function initCheckout() {
     }
 }
 
-// ================= ЛАБА 8: ЗАПУСК И ОБРАБОТЧИКИ =================
-
-// Удаление блюда
+// Удаление блюда из корзины
 document.addEventListener("click", (e) => {
     if (e.target.closest(".delete-btn")) {
         const kw = e.target.getAttribute("data-keyword");
@@ -80,24 +79,18 @@ document.addEventListener("click", (e) => {
 // Отправка формы
 document.getElementById("checkout-form").addEventListener("submit", async (e) => {
     e.preventDefault();
+    
     const saved = JSON.parse(localStorage.getItem("myOrder") || "{}");
     
-    // Ждем, пока блюда загрузятся
-    let wait = 0;
-    while (typeof dishes === "undefined" || dishes.length === 0) {
-        await new Promise(r => setTimeout(r, 100));
-        wait += 100;
-        if (wait > 3000) break;
-    }
-
-    // Ищем ID блюда (если не нашли, возвращаем null)
+    // Берем актуальный массив блюд (с сервера или локальный)
+    const currentDishes = (typeof dishes !== "undefined" && dishes.length > 0) ? dishes : (typeof myDishes !== "undefined" ? myDishes : []);
+    
     function findId(kw) {
-        if (!kw || !dishes) return null;
-        const found = dishes.find(d => d.keyword === kw);
+        if (!kw) return null;
+        const found = currentDishes.find(d => d.keyword === kw);
         return found ? found.id : null;
     }
 
-    // Собираем данные
     const data = {
         full_name: document.getElementById("name").value,
         email: document.getElementById("email").value,
@@ -116,7 +109,7 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
         data.delivery_time = document.getElementById("time").value;
     }
 
-    console.log("ОТПРАВЛЯЕМ НА СЕРВЕР:", data);
+    console.log("ОТПРАВЛЯЕМ:", data); // Посмотрим в консоли!
 
     try {
         const res = await fetch(`${API_ORDERS}?api_key=${API_KEY}`, {
@@ -131,12 +124,4 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
     } catch (err) {
         alert("Не удалось отправить заказ.");
     }
-});
-
-// Когда страница загрузится, запускаем initCheckout
-document.addEventListener("DOMContentLoaded", () => {
-    // Ждем полсекунды, чтобы dishes.js успел загрузить блюда (на всякий случай)
-    setTimeout(() => {
-        initCheckout();
-    }, 500);
 });
