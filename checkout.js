@@ -67,9 +67,9 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
     
     // Ищем блюдо и берем его ID. Если не нашли, будет undefined.
     function getId(kw) {
-        if (!kw) return undefined;
-        const found = currentDishes.find(d => d.keyword === kw);
-        return found ? found.id : undefined;
+    if (!kw) return undefined;
+    const found = dishes.find(d => d.keyword === kw);
+    return found ? found.id : undefined;
     }
 
     // Собираем строго обязательные поля
@@ -130,5 +130,5 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-    setTimeout(initCheckout, 500);
+    loadDishes(); // грузит блюда с сервера (с id) и сам вызовет initCheckout()
 });
