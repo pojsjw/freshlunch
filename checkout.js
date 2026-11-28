@@ -82,6 +82,21 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
     e.preventDefault();
     const saved = JSON.parse(localStorage.getItem("myOrder") || "{}");
     
+    // Ждем, пока блюда загрузятся
+    let wait = 0;
+    while (typeof dishes === "undefined" || dishes.length === 0) {
+        await new Promise(r => setTimeout(r, 100));
+        wait += 100;
+        if (wait > 3000) break;
+    }
+
+    // Ищем ID блюда (если не нашли, возвращаем null)
+    function findId(kw) {
+        if (!kw || !dishes) return null;
+        const found = dishes.find(d => d.keyword === kw);
+        return found ? found.id : null;
+    }
+
     // Собираем данные
     const data = {
         full_name: document.getElementById("name").value,
@@ -90,16 +105,18 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
         delivery_address: document.getElementById("address").value,
         delivery_type: document.querySelector('input[name="delivery_type"]:checked').value,
         comment: document.getElementById("comment").value,
-                soup_id: saved.soup && dishes.find(d => d.keyword === saved.soup) ? dishes.find(d => d.keyword === saved.soup).id : null,
-        main_course_id: saved.main && dishes.find(d => d.keyword === saved.main) ? dishes.find(d => d.keyword === saved.main).id : null,
-        salad_id: saved.salad && dishes.find(d => d.keyword === saved.salad) ? dishes.find(d => d.keyword === saved.salad).id : null,
-        drink_id: saved.drink && dishes.find(d => d.keyword === saved.drink) ? dishes.find(d => d.keyword === saved.drink).id : null,
-        dessert_id: saved.dessert && dishes.find(d => d.keyword === saved.dessert) ? dishes.find(d => d.keyword === saved.dessert).id : null,
+        soup_id: findId(saved.soup),
+        main_course_id: findId(saved.main),
+        salad_id: findId(saved.salad),
+        drink_id: findId(saved.drink),
+        dessert_id: findId(saved.dessert)
     };
 
     if (data.delivery_type === "by_time") {
         data.delivery_time = document.getElementById("time").value;
     }
+
+    console.log("ОТПРАВЛЯЕМ НА СЕРВЕР:", data);
 
     try {
         const res = await fetch(`${API_ORDERS}?api_key=${API_KEY}`, {
