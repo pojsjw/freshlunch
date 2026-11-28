@@ -90,11 +90,11 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
         delivery_address: document.getElementById("address").value,
         delivery_type: document.querySelector('input[name="delivery_type"]:checked').value,
         comment: document.getElementById("comment").value,
-        soup_id: saved.soup ? (dishes.find(d => d.keyword === saved.soup)?.id || -1) : -1,
-        main_course_id: saved.main ? (dishes.find(d => d.keyword === saved.main)?.id || -1) : -1,
-        salad_id: saved.salad ? (dishes.find(d => d.keyword === saved.salad)?.id || -1) : -1,
-        drink_id: saved.drink ? (dishes.find(d => d.keyword === saved.drink)?.id || -1) : -1,
-        dessert_id: saved.dessert ? (dishes.find(d => d.keyword === saved.dessert)?.id || -1) : -1,
+                soup_id: saved.soup && dishes.find(d => d.keyword === saved.soup) ? dishes.find(d => d.keyword === saved.soup).id : null,
+        main_course_id: saved.main && dishes.find(d => d.keyword === saved.main) ? dishes.find(d => d.keyword === saved.main).id : null,
+        salad_id: saved.salad && dishes.find(d => d.keyword === saved.salad) ? dishes.find(d => d.keyword === saved.salad).id : null,
+        drink_id: saved.drink && dishes.find(d => d.keyword === saved.drink) ? dishes.find(d => d.keyword === saved.drink).id : null,
+        dessert_id: saved.dessert && dishes.find(d => d.keyword === saved.dessert) ? dishes.find(d => d.keyword === saved.dessert).id : null,
     };
 
     if (data.delivery_type === "by_time") {
@@ -116,7 +116,7 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
     }
 });
 
-// Самое главное: когда страница загрузится, запускаем initCheckout
+// Когда страница загрузится, запускаем initCheckout
 document.addEventListener("DOMContentLoaded", () => {
     // Ждем полсекунды, чтобы dishes.js успел загрузить блюда (на всякий случай)
     setTimeout(() => {
