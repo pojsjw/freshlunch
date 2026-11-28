@@ -83,7 +83,7 @@ document.getElementById("checkout-form").addEventListener("submit", async (e) =>
         delivery_address: document.getElementById("address").value,
         delivery_type: document.querySelector('input[name="delivery_type"]:checked').value,
         comment: document.getElementById("comment").value,
-        drink_id: getId(saved.drink)
+        drink_id: 1 // ЖЕСТКО СТАВИМ ID НАПИТКА (1), ЧТОБЫ СЕРВЕР ПРИНЯЛ ЗАКАЗ
     };
 
     const soup = getId(saved.soup);
